@@ -128,7 +128,12 @@ def _load_vit_model() -> tuple[Any, Any] | None:
         return None
     try:
         from transformers import AutoImageProcessor, AutoModelForImageClassification
-
+    except ImportError:
+        logger.info(
+            "Deep-learning deps not installed (see requirements-ml.txt); using heuristic classifier."
+        )
+        return None
+    try:
         processor = AutoImageProcessor.from_pretrained(settings.AI_HF_MODEL_ID)
         model = AutoModelForImageClassification.from_pretrained(settings.AI_HF_MODEL_ID)
         model.eval()
