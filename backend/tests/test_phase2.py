@@ -1,3 +1,4 @@
+import importlib.util
 from io import BytesIO
 from pathlib import Path
 import sys
@@ -208,8 +209,12 @@ def test_ai_classification_and_feedback(test_env: TestClient):
     )
     assert ok_res.status_code == 200
     ok_body = ok_res.json()
-    assert ok_body["is_demo_mode"] is False
-    assert ok_body["model_version"].startswith("vit:")
+    if importlib.util.find_spec("transformers") and importlib.util.find_spec("torch"):
+        assert ok_body["is_demo_mode"] is False
+        assert ok_body["model_version"].startswith("vit:")
+    else:
+        assert ok_body["is_demo_mode"] is True
+        assert ok_body["model_version"] == "dev-heuristic-v1"
     assert ok_body["handling_instructions"]
 
     # Submit category correction feedback

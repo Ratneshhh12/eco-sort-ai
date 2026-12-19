@@ -1,0 +1,6 @@
+# Optional ViT deep-learning classifier (AI_ENABLE_DL_MODEL=true).
+# Too large for serverless bundles; install only on container hosts (HF Spaces, Render, Railway, Docker).
+# Without these, app/services/ai_classifier.py falls back to the Pillow heuristic.
+-r requirements.txt
+torch>=2.5.0
+transformers>=4.45.0

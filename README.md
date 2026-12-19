@@ -94,7 +94,7 @@ eco ai/
 cd backend
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # add requirements-ml.txt for the ViT model
 uvicorn app.main:app --reload --port 8000
 ```
 

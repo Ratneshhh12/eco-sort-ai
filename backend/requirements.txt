@@ -1,3 +1,5 @@
+# Core API runtime. Kept lean so it fits within serverless function limits (Vercel: 500 MB).
+# Deep-learning inference deps live in requirements-ml.txt; test tooling in requirements-dev.txt.
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 sqlalchemy>=2.0.35
@@ -8,8 +10,4 @@ pydantic-settings>=2.6.0
 PyJWT>=2.9.0
 argon2-cffi>=23.1.0
 python-multipart>=0.0.12
-pytest>=8.3.0
-httpx>=0.27.0
 pillow>=10.4.0
-torch>=2.5.0
-transformers>=4.45.0
