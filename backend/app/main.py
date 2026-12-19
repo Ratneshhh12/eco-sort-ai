@@ -66,8 +66,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+frontend_origins = [
+    origin.strip().rstrip("/")
+    for origin in settings.FRONTEND_URL.split(",")
+    if origin.strip()
+]
 allowed_origins = [
-    settings.FRONTEND_URL,
+    *frontend_origins,
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]

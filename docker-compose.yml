@@ -24,6 +24,7 @@ services:
     environment:
       ENVIRONMENT: production
       DEBUG: "false"
+      PORT: "8000"
       DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-ecosort_dev_password}@postgres:5432/ecosort_ai
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-with-strong-64-char-secret-key}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
